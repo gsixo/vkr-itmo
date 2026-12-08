@@ -1,0 +1,28 @@
+---
+config:
+  themeCSS: '.messageText, .loopText { paint-order: stroke fill; stroke: white !important; stroke-width: 4px !important; stroke-linejoin: round; }'
+---
+sequenceDiagram
+    actor O as Оператор
+    participant S as Сервис
+    participant z01 as API z01
+    participant z02 as API z02
+    participant z03 as API z03
+    participant z04 as API z04
+    O->>S: Перезапустить Deployment service-a
+    S->>S: Определить четыре адреса Deployment
+    par Запросы к кластерам
+        S->>z01: PATCH аннотации шаблона пода
+        z01-->>S: Ответ API z01
+    and
+        S->>z02: PATCH аннотации шаблона пода
+        z02-->>S: Ответ API z02
+    and
+        S->>z03: PATCH аннотации шаблона пода
+        z03-->>S: Ответ API z03
+    and
+        S->>z04: PATCH аннотации шаблона пода
+        z04-->>S: Ответ API z04
+    end
+    O->>S: Открыть сводку service-a
+    S-->>O: Ответы API и ход развёртывания по кластерам

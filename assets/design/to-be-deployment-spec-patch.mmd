@@ -1,0 +1,34 @@
+---
+config:
+  themeCSS: '.messageText, .loopText { paint-order: stroke fill; stroke: white !important; stroke-width: 4px !important; stroke-linejoin: round; }'
+---
+sequenceDiagram
+    actor O as Оператор
+    participant S as Сервис
+    participant D as БД сервиса
+    participant z01 as API z01
+    participant z02 as API z02
+    participant z03 as API z03
+    participant z04 as API z04
+    O->>S: Сохранить requests и limits контейнера
+    S->>D: Сохранить настройки контейнера сервиса
+    D-->>S: Сохранено
+    S-->>O: Настройки сохранены
+    O->>S: Применить настройки выбранного контейнера
+    S->>D: Прочитать настройки контейнера сервиса
+    D-->>S: Запросы и лимиты CPU и памяти
+    par Применить в четырёх кластерах
+        S->>z01: PATCH resources выбранного контейнера
+        z01-->>S: Ответ API z01
+    and
+        S->>z02: PATCH resources выбранного контейнера
+        z02-->>S: Ответ API z02
+    and
+        S->>z03: PATCH resources выбранного контейнера
+        z03-->>S: Ответ API z03
+    and
+        S->>z04: PATCH resources выбранного контейнера
+        z04-->>S: Ответ API z04
+    end
+    O->>S: Открыть сводку service-a
+    S-->>O: Результаты и состояние Deployment по кластерам
