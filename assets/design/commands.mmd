@@ -1,0 +1,16 @@
+---
+config:
+  themeCSS: '.messageText, .loopText { paint-order: stroke fill; stroke: white !important; stroke-width: 4px !important; stroke-linejoin: round; }'
+---
+sequenceDiagram
+    actor O as Оператор
+    participant S as Сервис
+    participant K as API физических кластеров
+    O->>S: Логический кластер и параметры метода
+    S->>S: Определить состав кластера по конфигурации
+    S->>K: Независимый запрос в каждый целевой кластер
+    K-->>S: Ответ отдельного физического кластера
+    opt Успешный ответ API
+        S->>S: Записать операцию в журнал аудита
+    end
+    S-->>O: Результат

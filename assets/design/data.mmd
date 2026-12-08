@@ -1,0 +1,27 @@
+erDiagram
+    direction LR
+    cluster ||--o{ service : "объединяет"
+    service ||..o| k8s_settings : "настройки развёртывания"
+    k8s_settings ||..o{ k8s_container : "контейнеры сервиса"
+    cluster {
+        int id PK
+        string name
+    }
+    service {
+        bigint id PK
+        string name UK
+        int cluster_id FK
+    }
+    k8s_settings {
+        bigint service_id UK
+        int desired_replicas
+    }
+    %% k8s_container: service_id and container_name are required and unique together.
+    k8s_container {
+        bigint service_id
+        string container_name
+        quantity cpu_request
+        quantity memory_request
+        quantity cpu_limit
+        quantity memory_limit
+    }
