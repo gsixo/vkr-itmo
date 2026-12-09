@@ -1,0 +1,14 @@
+stateDiagram-v2
+    state "Загрузка списка · LIST" as Listing
+    state "Наблюдение · WATCH" as Watching
+    state "Восстановление связи" as Recovering
+
+    [*] --> Listing
+    Listing --> Watching: Список получен
+    Watching --> Recovering: Поток прерван
+    Recovering --> Watching: WATCH возобновлён
+    Recovering --> Listing: Версия для WATCH слишком стара (410 Gone)
+
+    Listing : Собрать полный список и сохранить его в кэше
+    Watching : Обновлять объекты по событиям API
+    Recovering : Сохранять последний снимок и повторять подключение

@@ -1,0 +1,35 @@
+---
+config:
+  themeCSS: '.messageText, .loopText { paint-order: stroke fill; stroke: white !important; stroke-width: 4px !important; stroke-linejoin: round; }'
+---
+sequenceDiagram
+    actor O as Оператор
+    participant z01 as API z01
+    participant z02 as API z02
+    participant z03 as API z03
+    participant z04 as API z04
+    Note over O,z04: Deployment service-a
+    O->>z01: Прочитать Deployment service-a
+    z01-->>O: Текущая спецификация контейнеров
+    O->>z01: PATCH Deployment service-a<br/>spec.template.spec.containers
+    z01-->>O: Патч Deployment принят
+    O->>z01: Отслеживать состояние Deployment
+    z01-->>O: Развёртывание в z01 завершено
+    O->>z02: Прочитать Deployment service-a
+    z02-->>O: Текущая спецификация контейнеров
+    O->>z02: PATCH Deployment service-a<br/>spec.template.spec.containers
+    z02-->>O: Патч Deployment принят
+    O->>z02: Отслеживать состояние Deployment
+    z02-->>O: Развёртывание в z02 завершено
+    O->>z03: Прочитать Deployment service-a
+    z03-->>O: Текущая спецификация контейнеров
+    O->>z03: PATCH Deployment service-a<br/>spec.template.spec.containers
+    z03-->>O: Патч Deployment принят
+    O->>z03: Отслеживать состояние Deployment
+    z03-->>O: Развёртывание в z03 завершено
+    O->>z04: Прочитать Deployment service-a
+    z04-->>O: Текущая спецификация контейнеров
+    O->>z04: PATCH Deployment service-a<br/>spec.template.spec.containers
+    z04-->>O: Патч Deployment принят
+    O->>z04: Отслеживать состояние Deployment
+    z04-->>O: Развёртывание в z04 завершено
